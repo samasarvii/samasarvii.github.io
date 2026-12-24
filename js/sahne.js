@@ -419,15 +419,16 @@ function manzaraKur(){
   HER.push(t=>{const a=dilim(duz.u,EV0+.3,SON-.25);gn.position.y=gp.y-(1-a)*gb*3.2;gn.rotation.z=sin(t*.5)*.12+gs.x*.3;gn.scale.setScalar(1+gs.x*.03+.02*sin(t*1.7))});
   for(const[ad,f,x,y,b]of[['bulut1',1.25,TEL?-.6:.28,TEL?.72:.74,TEL?.3:.13],['bulut2',1.1,TEL?.3:-.24,TEL?.9:.83,TEL?.3:.14],['bulut3',1.3,TEL?-.9:.8,TEL?.4:.52,TEL?.14:.07]]){const p=ekran(S,ZS*f,x,y);bulut(ad,gorEn(ZS*f)*b*.62,p.x,p.y,p.z,s,40)}
   // önde robot: tabelası Instagram
-  const d=TEL?16:13,w=gorEn(d)*(TEL?.86:.36),rp=ekran(S,d,TEL?0:.56,TEL?-.93:-.86),t1=tabela('tabela'),t2=tabela('sevinc');
+  const d=TEL?16:13,w=gorEn(d)*(TEL?min(.82,420/en):.36),rp=ekran(S,d,TEL?0:.56,TEL?-.93:-.86),t1=tabela('tabela'),t2=tabela('sevinc');
   const rb=parca('tabela',1,{en:w,kalin:w*.05,tex:t1,oran:1000/567}),rg=new T.Group;rg.add(rb);rg.position.copy(rp);rg.lookAt(S.p.x,rp.y,S.p.z);s.add(rg);
   const X=gorEn(d),tm=tepe(rp.x,rp.y-X*(TEL?.42:.3)+w*.03,rp.z-w*.05,X*(TEL?.95:.52),X*(TEL?.42:.3),X*.2,'#6d7535',X/6);s.add(tm);
-  if(!TEL){const q=ekran(S,d+3,-.78,-.8),Y=gorEn(d+3);const l=tepe(q.x,q.y-Y*.3,q.z,Y*.5,Y*.3,Y*.18,'#838a3e',Y/6);s.add(l);for(const[ad,f,b]of[['lale1',-.1,1.7],['papatya',.05,1.6],['lale3',.18,1.8],['mantar',.33,1.1],['cimen',-.25,1],['lale2',.45,1.4]]){const x=q.x+Y*.5*f,z=q.z+.4;bitki(ad,b,x,l.userData.ust(x,z)-.05,z,s,ab+.7+f*.3)}}
-  for(const[ad,f,b]of TEL?[['lale1',-.5,2.7],['papatya',-.36,3],['lale3',.36,3.1],['lale2',.5,2.6]]:[['lale3',-.47,2.3],['papatya',-.33,2.7],['lale1',.34,2.8],['lale2',.47,2.4]]){const v=V(w*f,0,-w*.1).applyQuaternion(rg.quaternion).add(rp);bitki(ad,b*w/5.6,v.x,rp.y+w*.06,v.z,s,ab+1+abs(f)*.4).rotation.y=rg.rotation.y}
+  if(!TEL){const q=ekran(S,d+3,-.78,-.8),Y=gorEn(d+3);const l=tepe(q.x,q.y-Y*.3,q.z,Y*.5,Y*.3,Y*.18,'#838a3e',Y/6);s.add(l);for(const[ad,f,b]of[['lale1',-.1,1.7],['papatya',.05,1.6],['lale3',.18,1.8],['mantar',.33,1.1],['cimen',-.25,1],['lale2',.45,1.4]]){const x=q.x+Y*.5*f,z=q.z+.4+f*1.6;bitki(ad,b*(oran<1?.55:1),x,l.userData.ust(x,z)-.05,z,s,ab+.7+f*.3)}}
+  // her çiçek kendi derinliğinde durur: katlar iç içe geçmesin
+  for(const[ad,f,b,z]of TEL?[['lale1',-.42,1.5,.1],['papatya',-.27,1.75,.17],['lale3',.28,1.75,.17],['lale2',.42,1.5,.1]]:[['lale3',-.49,2,.1],['papatya',-.32,2.4,.17],['lale1',.33,2.5,.17],['lale2',.49,2,.1]]){const v=V(w*f,0,-w*z).applyQuaternion(rg.quaternion).add(rp);bitki(ad,b*w/5.6,v.x,rp.y+w*(TEL?.2:.1),v.z,s,ab+1+abs(f)*.4).rotation.y=rg.rotation.y}
   const cik=new Yay(0,42,6),sev=new Yay(0,150,13),ry=rp.y;rb.userData.link='https://www.instagram.com/tech.ai.stuff/';rb.userData.ustunde=v=>{sev.h=v;rb.userData.m.map=v?t2:t1};TIK.push(rb);
   // yanında küçük GitHub levhası
-  const gc=levha('GitHub','Kodlar burada','#666d32',760,360),gw=w*(TEL?.42:.4),gm=new T.Mesh(new Yapi().kare([-gw/2,0,.06],[gw/2,0,.06],[gw/2,gw*.474,.06],[-gw/2,gw*.474,.06],(s,t)=>[s,t],()=>1).geo(),malz({map:tuvalDoku(gc)})),gg=new T.Group;
-  const git=TEL?ekran(S,d+2.2,-.62,-.42):ekran(S,d+1.2,.02,-.93);gg.position.copy(git);gg.add(gm,new T.Mesh(new Yapi().kutu(-gw/2,0,-.06,gw/2,gw*.474,.055,.8).geo(),malz({map:doku('doku',1),color:'#4a5022'},1)),new T.Mesh(new Yapi().kutu(-.07,-2.6,-.05,.07,0,.02,.5).geo(),malz({map:doku('doku',1),color:'#8d5632'},1)));s.add(gg);
+  const gc=levha('GitHub','Kodlar burada','#666d32',760,360),gw=w*(TEL?.46:.4),gm=new T.Mesh(new Yapi().kare([-gw/2,0,.06],[gw/2,0,.06],[gw/2,gw*.474,.06],[-gw/2,gw*.474,.06],(s,t)=>[s,t],()=>1).geo(),malz({map:tuvalDoku(gc)})),gg=new T.Group;
+  const git=TEL?ekran(S,d+2.2,-.62,-.42):(oran<1?ekran(S,d-1,-.12,-.93):ekran(S,d+1.2,.02,-.93));gg.position.copy(git);gg.add(gm,new T.Mesh(new Yapi().kutu(-gw/2,0,-.06,gw/2,gw*.474,.055,.8).geo(),malz({map:doku('doku',1),color:'#4a5022'},1)),new T.Mesh(new Yapi().kutu(-.07,-2.6,-.05,.07,0,.02,.5).geo(),malz({map:doku('doku',1),color:'#8d5632'},1)));s.add(gg);
   gm.userData.link='https://github.com/samasarvii';const gy=new Yay(0,150,13);gm.userData.ustunde=v=>gy.h=v;TIK.push(gm);const gcik=new Yay(0,50,6);
   HER.push(t=>{cik.h=duz.u>EV0+.95?1:0;gcik.h=duz.u>EV0+1.15?1:0;rg.position.y=ry-(1-cik.x)*w*.75+sev.x*w*.03;rb.rotation.z=sin(t*1.4)*.015+sev.x*sin(t*9)*.02;rb.scale.setScalar(1+sev.x*.04);
     gg.position.y=git.y-(1-gcik.x)*4.5;gg.rotation.z=.04+sin(t*1.1)*.012;gg.scale.setScalar(1+gy.x*.06)});
