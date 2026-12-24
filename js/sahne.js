@@ -10,7 +10,7 @@ const TEL=W0<700, C=W0/innerHeight<.8?2:3, R=ISLER.length/C|0;          // telef
 
 /* ---------- görseller: fetch ile, tek tek sayarak ---------- */
 const D=n=>'gorsel/d/'+n+'.webp';
-const DOSYA={doku:'gorsel/doku.webp',harf:'gorsel/harf.webp',tabela:'gorsel/tabela.webp',sevinc:'gorsel/tabela-sevincli.webp'};
+const DOSYA={doku:'gorsel/doku.webp',cim:'gorsel/cim.webp',harf:'gorsel/harf.webp',tabela:'gorsel/tabela.webp',sevinc:'gorsel/tabela-sevincli.webp'};
 for(const n of 'ay gunes bulut1 bulut2 bulut3 agac1 agac2 agac3 agac4 cali lamba saksi koltuk pencere raf abajur lale1 lale2 lale3 papatya mantar kelebek cimen bebek kol cati kapak duman'.split(' '))DOSYA[n]=D(n);
 for(let i=0;i<9;i++)DOSYA['isim'+i]=D('isim'+i);
 for(const o of ISLER)DOSYA['o-'+o[0]]='gorsel/o-'+o[0]+'.webp';
@@ -336,11 +336,11 @@ function yumakKur(){
 
 // tepe: yan yatırılmış yün küre
 function tepe(x,y,z,rx,ry,rz,c,kr=3){
-  const nu=round(PI*(ry+rz)/kr),nv=PI*rx/kr;
+  const nu=max(2,round(PI*(ry+rz)/kr/1.55)),nv=PI*rx/kr;
   const g=new T.SphereGeometry(1,48,32),n=g.attributes.position,k=[],uv=g.attributes.uv;
-  for(let i=0;i<n.count;i++){const X=n.getX(i),Y=n.getY(i),Z=n.getZ(i);n.setXYZ(i,Y,X,Z);const l=.42+.5*kis(X*.75+Z*.5)+.12*kis(Z);k.push(l,l,l);uv.setXY(i,uv.getX(i)*nu,uv.getY(i)*nv)}
+  for(let i=0;i<n.count;i++){const X=n.getX(i),Y=n.getY(i),Z=n.getZ(i);n.setXYZ(i,Y,X,Z);const l=.42+.5*kis(X*.75+Z*.5)+.12*kis(Z);k.push(l,l,l);uv.setXY(i,uv.getY(i)*nv,uv.getX(i)*nu)}
   g.setAttribute('color',new T.Float32BufferAttribute(k,3));
-  const m=new T.Mesh(g,malz({map:doku('doku',1),color:c,side:T.DoubleSide},1));m.position.set(x,y,z);m.scale.set(rx,ry,rz);
+  const m=new T.Mesh(g,malz({map:doku('cim',1),color:new T.Color(c).multiplyScalar(1.3),side:T.DoubleSide},1));m.position.set(x,y,z);m.scale.set(rx,ry,rz);
   m.userData.ust=(X,Z)=>{const a=1-((X-x)/rx)**2-((Z-z)/rz)**2;return y+ry*Math.sqrt(max(0,a))};return m;
 }
 function bitki(ad,b,x,y,z,ust,yerel=0){              // rüzgarda sallanan, dürtünce eğilen, istenirse yerden biten
@@ -385,7 +385,7 @@ function acilisKur(){
   for(const[ad,f,b,x,y]of TEL?[['bulut1',.8,.34,-.95,-.02],['bulut2',1.3,.3,-.5,.2],['bulut3',.62,.24,1.02,-.24],['bulut1',.4,.4,-1.2,-.5],['bulut2',.3,.5,1.5,-.62]]
     :[['bulut1',.8,.17,-.8,.32],['bulut2',1.35,.2,-.42,.12],['bulut3',.7,.1,.93,.02],['bulut1',.36,.24,-1.05,-.2],['bulut2',.34,.3,1.08,-.16],['bulut3',1.5,.08,.4,.22]]){p=e(f,x,y);bulut(ad,gorEn(Z0*f)*b*.62,p.x,p.y,p.z,g,f<.5?0:20,f<.5?.05:.12)}
   // öndeki tepeler: evin altını saklar, ağaçlı
-  const T1=(f,x,y,rx,ry,c)=>{const q=e(f,x,y),X=gorEn(Z0*f)*rx,m=tepe(q.x,q.y-X*ry,q.z,X,X*ry,X*.42,c,gorEn(Z0*f)/7);g.add(m);return m};
+  const T1=(f,x,y,rx,ry,c)=>{const q=e(f,x,y),X=gorEn(Z0*f)*rx,m=tepe(q.x,q.y-X*ry,q.z,X,X*ry,X*.42,c,gorEn(Z0*f)/(TEL?4.6:7.5));g.add(m);return m};
   const h1=T1(.72,-.72,TEL?-.6:-.52,TEL?1.0:.62,.62,'#6d7535'),h2=T1(.62,.8,TEL?-.66:-.6,TEL?.95:.6,.6,'#838a3e'),h3=T1(.44,-.1,TEL?-.84:-.82,TEL?1.1:.75,.5,'#59612b');
   const dik=(h,ad,f,b)=>{const x=h.position.x+h.scale.x*f[0],z=h.position.z+h.scale.z*f[1];bitki(ad,gorEn(Z0*.6)*b,x,h.userData.ust(x,z)-.05,z,g)};
   const o=TEL?1.7:1;
@@ -407,8 +407,8 @@ function manzaraKur(){
     if(z>-20)for(const[ad,f,b]of[['agac1',-.3,2.6],['agac3',-.05,3],['agac2',.22,2.3],['agac4',.42,2.5]]){const X=x+rx*f,Z=z+2.5;bitki(ad,b,X,m.userData.ust(X,Z)-.1,Z,sahne)}}
   const s=GEC.son=new T.Group;sahne.add(s);const S=pozSon,ZS=S.p.z,ab=EV0;
   const yer=new T.PlaneGeometry(220,150,50,34),n=yer.attributes.position,k=[],uv=yer.attributes.uv,yk=(x,z)=>{const u=dilim(hypot(x/EN,(z-1)/6),.7,2.2);return u*(.9*sin(x*.21+1)*cos(z*.16)+.5*sin(z*.33+x*.1))};
-  for(let i=0;i<n.count;i++){const x=n.getX(i),z=-n.getY(i),y=yk(x,z);n.setXYZ(i,x,y,z);const l=.78+.16*sin(x*.21+z*.2)+.1*y;k.push(l,l,l);uv.setXY(i,x/2.4,z/2.4)}
-  yer.setAttribute('color',new T.Float32BufferAttribute(k,3));s.add(new T.Mesh(yer,malz({map:doku('doku',1),color:'#7f8740'},1)));
+  for(let i=0;i<n.count;i++){const x=n.getX(i),z=-n.getY(i),y=yk(x,z);n.setXYZ(i,x,y,z);const l=.78+.16*sin(x*.21+z*.2)+.1*y;k.push(l,l,l);uv.setXY(i,x/4.6,-z/4.6)}
+  yer.setAttribute('color',new T.Float32BufferAttribute(k,3));s.add(new T.Mesh(yer,malz({map:doku('cim',1),color:new T.Color('#7f8740').multiplyScalar(1.3)},1)));
   // evin çevresi
   for(const[ad,x,z,b]of[['agac2',-1.0,1,5],['agac1',-1.5,-3,7],['agac4',1.05,.5,4.6],['agac3',1.45,-2,7.5],['cali',.82,2.4,1.8],['cali',-.78,2.6,1.7],['agac4',-2.2,2,5.2],['agac2',2.2,1.5,5.6],['agac1',2.9,-3,8],['agac3',-2.8,-3,8]])bitki(ad,b,x*EN,yk(x*EN,z),z,s,ab+.1);
   const cc=['lale1','lale2','lale3','papatya','mantar','cimen'];
