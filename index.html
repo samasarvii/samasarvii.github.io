@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sama Sarvi</title>
+<meta name="claude:search" content="Sama Sarvi'nin portfolyosu, içinde gezilen 3D bir örgü dünya. Kaydırdıkça kamera örgü bir bebek evine yaklaşır, odaların kapakları açılır. Her odada bir proje var: yapay zekâ rehberleri ve tarayıcı oyunları. Odaya dokununca projenin sayfası açılır. Sonda sabah bahçesi ve Instagram tabelası.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Claude'u ve yapay zekâ araçlarını kendi işimde nasıl kullandığımı gösteriyorum. Rehberler, promptlar ve tarayıcı oyunları.">
+<meta name="theme-color" content="#640017">
+<meta property="og:title" content="Sama Sarvi">
+<meta property="og:description" content="Yapay zekâ rehberleri, promptlar ve tarayıcı oyunları.">
+<meta property="og:image" content="https://samasarvii.github.io/gorsel/paylas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/webp" href="gorsel/robot.webp">
+<link rel="modulepreload" href="js/sahne.js">
+<link rel="modulepreload" href="js/three.js">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(font/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bordo:#640017;--koyu:#2f1b1a;--krem:#fbf3e0;--altin:#e3b94f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--krem);font:17px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+/* tek krem örgü dokusu, her yerde başka iplik rengi */
+body,.oda,.ev,footer{background-image:url(gorsel/doku.webp);background-size:240px;background-blend-mode:multiply}
+body{background-color:#8a1a33}
+::selection{background:var(--altin);color:var(--koyu)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:4px solid var(--altin);outline-offset:3px;border-radius:10px}
+img{display:block;max-width:100%}
+
+.giris{padding:clamp(34px,5vw,60px) 18px 0;text-align:center}
+h1{margin:0}
+h1 img{width:min(700px,94%);height:auto;margin:auto;filter:drop-shadow(0 9px 8px #2a000999)}
+.cumle{max-width:32em;margin:18px auto 0;font-size:clamp(18px,2.3vw,22px);line-height:1.38;font-weight:650;text-wrap:balance;text-shadow:0 2px 3px #3a0410}
+
+.bina{width:min(1080px,100% - 28px);margin:clamp(10px,2vw,22px) auto 0;position:relative;z-index:1}
+.cati{width:107%;height:auto;max-width:none;margin:0 -3.5% -1.4%;position:relative;z-index:2;filter:drop-shadow(0 10px 8px #1c000766)}
+.ev{list-style:none;margin:0;padding:clamp(22px,3vw,34px) clamp(9px,1.5vw,16px) clamp(84px,8vw,124px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.5vw,16px);background-color:#eacb95;border-radius:0 0 22px 22px;box-shadow:0 18px 30px #1c000780}
+.ev li{display:grid}
+.oda{display:flex;flex-direction:column;border-radius:16px;background-color:var(--d);box-shadow:inset 0 10px 18px #2a100a59,inset 0 0 0 1px #2a100a33;overflow:hidden}
+.esya{height:clamp(140px,21vw,226px);padding:16px 10px 0;display:flex;align-items:flex-end;justify-content:center}
+.esya img{width:auto;height:100%;max-width:88%;object-fit:contain;object-position:bottom;transform-origin:50% 100%;filter:drop-shadow(0 7px 5px #2a100a73);transition:transform .55s cubic-bezier(.16,1.4,.3,1)}
+.oda:hover .esya img,.oda:focus-visible .esya img{transform:translateY(-3px) rotate(-3deg) scale(1.05)}
+/* keçe etiket: kenarı dikişli */
+.kece{flex:1;margin:-6px 9px 9px;padding:15px 16px 16px;position:relative;border-radius:12px;background:var(--krem);color:var(--koyu);box-shadow:0 3px 7px #2a100a66}
+.kece::after{content:"";position:absolute;inset:5px;border:2px dashed #64001766;border-radius:8px;pointer-events:none}
+.kece h2{margin:0;font-size:21px;line-height:1.12;font-weight:800;letter-spacing:-.02em;color:var(--bordo);text-wrap:balance}
+.kece p{margin:6px 0 0;font-size:15.5px;line-height:1.38}
+.kece .bilgi{font-size:13.5px;color:#6d5148}
+
+footer{margin-top:clamp(-124px,-8vw,-76px);background-color:transparent;background-image:none}
+.bahce{height:max(150px,19.6vw);background:url(gorsel/o-bahce.webp) 50% 100%/cover no-repeat;position:relative;z-index:2;pointer-events:none}
+.toprak{position:relative;z-index:3;margin-top:-2px;padding:6px 18px 44px;text-align:center;background:#6b7030 url(gorsel/doku.webp) 0 0/240px;background-blend-mode:multiply}
+.tabela{position:relative;display:block;width:min(400px,92%);margin:0 auto;color:var(--koyu);transition:transform .45s cubic-bezier(.16,1.4,.3,1)}
+.tabela:hover{transform:translateY(-5px) rotate(-1deg)}
+.tabela img{width:100%;height:auto;filter:drop-shadow(0 9px 8px #1f200a80)}
+.tabela .sevinc{position:absolute;inset:0;opacity:0}
+.tabela:hover .sevinc,.tabela:focus-visible .sevinc{opacity:1}
+.tabela span{position:absolute;inset:60.5% 5% 4.5%;display:grid;place-content:center;font-weight:800;font-size:clamp(24px,7.2vw,34px);line-height:1;letter-spacing:-.03em}
+.toprak p{margin:16px 0 0;font-weight:650;text-shadow:0 1px 3px #23260a}
+.toprak p a{display:inline-block;padding:10px 6px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+
+@media(max-width:720px){
+ .ev{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .esya{height:142px;padding-top:12px}
+ .kece{margin:-4px 6px 6px;padding:13px 12px 14px}
+ .kece h2{font-size:18px}.kece p{font-size:14.5px}.kece .bilgi{font-size:13px}
+ .cati{width:calc(100% + 26px);margin-inline:-13px}
+ .yil{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 3D dünya: açıksa düz ev sadece ekran okuyucu ve klavye için kalır */
+#dunya{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+#yol{display:none;pointer-events:none}
+.uc #dunya,.uc #yol{display:block}
+.uc #duz{position:fixed;inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#yukle{display:none}
+.uc #yukle{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:26px;padding:24px;background:#8a1a33 url(gorsel/doku.webp) 50% 50%/240px;background-blend-mode:multiply;transition:opacity .7s,visibility .7s}
+.uc.hazir #yukle{opacity:0;visibility:hidden;pointer-events:none}
+#yukle p{margin:0;font-weight:700;font-size:19px;text-shadow:0 2px 3px #3a0410}
+.sira{width:min(340px,76vw);height:26px;border-radius:13px;background:#4a0716;box-shadow:inset 0 3px 7px #1c0007b0;overflow:hidden}
+.sira i{display:block;height:100%;border-radius:13px;background:#e9b13c url(gorsel/doku.webp) 0 0/90px;background-blend-mode:multiply;transform:translateX(-100%);transition:transform .25s}
+.uc body::after{content:"";position:fixed;inset:0;z-index:4;background:#2a0009;opacity:0;pointer-events:none;transition:opacity .3s}
+.uc body.dal::after{opacity:1;transition:opacity .35s .3s}
+</style>
+<script>
+// hareket istemeyen ya da 3D açamayan cihazda düz ev görünür
+{const q=document.createElement('canvas');if(q.getContext('webgl2')&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('uc')}
+</script>
+</head>
+<body>
+<canvas id="dunya" aria-hidden="true"></canvas>
+<div id="yol"></div>
+<div id="yukle"><p>Ev örülüyor</p><div class="sira"><i></i></div></div>
+<div id="duz">
+<header class="giris">
+  <h1><img src="gorsel/o-isim.webp" width="1300" height="249" alt="Sama Sarvi" fetchpriority="high"></h1>
+  <p class="cumle">Claude'u ve yapay zekâ araçlarını kendi işimde nasıl kullandığımı düz Türkçeyle gösteriyorum. Kapıyı çal, bir odaya gir.</p>
+</header>
+
+<main class="bina">
+  <img class="cati" src="gorsel/o-cati.webp" width="1795" height="778" alt="Örgü bir evin çatısı, pencereden el sallayan bebek">
+  <ul class="ev" id="ev"></ul>
+</main>
+
+<footer>
+  <div class="bahce"></div>
+  <div class="toprak">
+    <a class="tabela" href="https://www.instagram.com/tech.ai.stuff/" aria-label="Instagram'da takip et: @tech.ai.stuff"><img src="gorsel/tabela.webp" width="1000" height="567" alt=""><img class="sevinc" src="gorsel/tabela-sevincli.webp" alt=""><span>@tech.ai.stuff</span></a>
+    <p>Yeni odalar önce Instagram'da açılıyor. Kodlar <a href="https://github.com/samasarvii">GitHub'da</a></p>
+  </div>
+</footer>
+</div>
+
+<script type="module">
+import {ISLER} from './js/isler.js';
+document.getElementById('ev').innerHTML=ISLER.map(([k,l,t,tur,b,a,d],i)=>`<li><a class="oda" style="--d:${d}" href="${l}"><div class="esya"><img src="gorsel/o-${k}.webp" alt="" loading="lazy"></div><div class="kece"><h2>${b}</h2><p>${a}</p><p class="bilgi">${tur}, ${t.replace(' 2026','<span class="yil"> 2026</span>')}</p></div></a></li>`).join('');
+const h=document.documentElement;
+if(h.classList.contains('uc'))try{
+  const {baslat}=await import('./js/sahne.js');
+  await baslat(o=>document.querySelector('.sira i').style.transform=`translateX(${o*100-100}%)`);
+  h.classList.add('hazir');
+}catch(e){console.error(e);h.classList.remove('uc')}
+</script>
+</body>
+</html>
