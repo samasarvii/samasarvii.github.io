@@ -346,42 +346,42 @@ function tepe(x,y,z,rx,ry,rz,c,kr=3){
 function bitki(ad,b,x,y,z,ust,yerel=0){              // rüzgarda sallanan, dürtünce eğilen, istenirse yerden biten
   const p=parca(ad,b,{kalin:b*.07});p.position.set(x,y,z);ust.add(p);const s=new Yay(0,60,3.4),f=random()*9,bit=yerel?new Yay(0,90,8):null;
   dokun(p,()=>{s.v+=(random()<.5?-1:1)*4});
-  HER.push(t=>{if(!ust.visible)return;p.rotation.z=sin(t*1.2+f)*.028+s.x*.16;if(bit){bit.h=duz.u>yerel?1:0;const k=max(.001,bit.x);p.scale.set(ara(.6,1,kis(k))*k,k,k)}});return p;
+  HER.push(t=>{if(!ust.visible)return;p.rotation.z=sin(t*.9+f)*.01+s.x*.16;if(bit){bit.h=duz.u>yerel?1:0;const k=max(.001,bit.x);p.scale.set(ara(.6,1,kis(k))*k,k,k)}});return p;
 }
 function bulut(ad,b,x,y,z,ust,ipB=9,kl=.13){
   const g=new T.Group,p=parca(ad,b,{alt:false,kalin:b*kl,kat:16});g.add(p);
   if(ipB){g.add(ip(-p.userData.en*.24,b*.2,ipB,-.06),ip(p.userData.en*.2,b*.2,ipB,-.06))}
   g.position.set(x,y,z);ust.add(g);const s=new Yay(0,40,2.2),f=random()*9;dokun(p,()=>{s.v+=5});
-  HER.push(t=>{if(!ust.visible)return;g.position.y=y+sin(t*.7+f)*b*.05+s.x*.14*b;g.rotation.z=sin(t*.5+f)*.03+s.x*.06;g.rotation.y=sin(t*.4+f)*.16});return g;
+  HER.push(t=>{if(!ust.visible)return;g.position.y=y+sin(t*.5+f)*b*.018+s.x*.14*b;g.rotation.z=sin(t*.4+f)*.01+s.x*.06;g.rotation.y=sin(t*.35+f)*.05});return g;
 }
 
 function acilisKur(){
   const g=GEC.on=new T.Group;sahne.add(g);const B=pozBas,Z0=B.p.z;
   // ad
-  const d=Z0*(TEL?.5:.46),satir=TEL?[[0,1,2,3],[4,5,6,7,8]]:[[0,1,2,3,4,5,6,7,8]],hedefEn=gorEn(d)*(TEL?.82:.6);
-  const k=hedefEn/(TEL?660:1300);const adG=new T.Group;adG.position.copy(ekran(B,d,0,TEL?.6:.6));g.add(adG);let alt=0;
-  satir.forEach((s,si)=>{const x0=ISIM[s[0]][0],x1=ISIM[s.at(-1)][0]+ISIM[s.at(-1)][2],yy=TEL?(si?-1:1)*122*k:0;
+  const d=Z0*(TEL?.5:.46),satir=[[0,1,2,3,4,5,6,7,8]],hedefEn=gorEn(d)*(TEL?min(.84,430/en):.56);
+  const k=hedefEn/1300;const adG=new T.Group;adG.position.copy(ekran(B,d,0,TEL?.56:.6));g.add(adG);let alt=0;
+  satir.forEach((s,si)=>{const x0=ISIM[s[0]][0],x1=ISIM[s.at(-1)][0]+ISIM[s.at(-1)][2],yy=0;
     s.forEach(i=>{const[x,y,w,h]=ISIM[i],m=new T.Group,p=parca('isim'+i,h*k,{alt:false,kalin:52*k,kat:18,ton:1.13});p.position.y=-h*k/2;m.add(p);
       const px=(x+w/2-(x0+x1)/2)*k,py=yy+(124-y)*k;m.add(ip(0,-20*k,Z0*.6,-28*k));
       m.position.set(px,py,0);adG.add(m);alt=min(alt,py-h*k);
-      const sw=new Yay(0,34,1.9),yy_=new Yay(0,70,4.2),dn=new Yay(0,40,3.2),dus=new Yay(-.1,60,5);dus.h=-.1;setTimeout(()=>{dus.h=0;sw.v+=i%2?2:-2},250+i*85);
-      dokun(p,q=>{sw.v+=(q?.x>0?-1:1)*4;yy_.v+=4;dn.v+=9});m.userData.sw=sw;
+      const sw=new Yay(0,34,3.4),yy_=new Yay(0,70,4.2),dn=new Yay(0,40,3.2),dus=new Yay(-.1,60,5);dus.h=-.1;setTimeout(()=>{dus.h=0;sw.v+=i%2?.8:-.8},250+i*85);
+      dokun(p,q=>{sw.v+=(q?.x>0?-1:1)*3;yy_.v+=3;dn.v+=6});m.userData.sw=sw;
       HER.push(t=>{if(!g.visible)return;const a=dilim(duz.u,.15,1.35),yan=Math.sign(px||.1);
-        m.position.set(px+a*a*yan*(1.2+abs(px)*.9),py-dus.x*Z0*.4+yy_.x*.06*k*100+a*a*d*.13*(si||!TEL?1:1.4)*(TEL&&si?-1:1),a*(i%3)*.5);
-        m.rotation.z=sin(t*1.1+i*.8)*.022+sw.x*.09-a*yan*.25;m.rotation.y=sin(t*.8+i)*.09+dn.x*.12+imlec.x*.16+a*yan*-.7;m.rotation.x=-imlec.y*.1})})});
+        m.position.set(px+a*a*yan*(1.2+abs(px)*.9),py-dus.x*Z0*.4+yy_.x*.06*k*100+a*a*d*.13,a*(i%3)*.5);
+        m.rotation.z=sin(t*.8+i*.8)*.006+sw.x*.09-a*yan*.25;m.rotation.y=sin(t*.6+i)*.02+dn.x*.12+(imlec.sx||0)*.05+a*yan*-.7;m.rotation.x=-(imlec.sy||0)*.03})})});
   // cümle: isme asılı levha
-  const LW=gorEn(d)*(TEL?.86:.5),c=document.createElement('canvas');c.width=TEL?1024:1500;c.height=TEL?420:264;{
+  const LW=gorEn(d)*(TEL?min(.72,330/en):.36),c=document.createElement('canvas');c.width=TEL?1024:1500;c.height=TEL?312:264;{
     const x=c.getContext('2d'),f=TEL?56:54;zemin(x,c.width,c.height,'#666d32',1.1);dikis(x,c.width,c.height,20,'#f3e3c3');
     x.font=`700 ${f}px Archivo`;x.fillStyle='#fdf5e2';x.textAlign='center';x.shadowColor='#1a1c08';x.shadowBlur=6;x.shadowOffsetY=3;
-    const s=satirla("Claude'u ve yapay zekâ araçlarını kendi işimde nasıl kullandığımı düz Türkçeyle gösteriyorum.".split(' '),q=>x.measureText(q).width,0,TEL?4:2).s;
+    const s=satirla("Claude'u ve yapay zekâ araçlarını kendi işimde nasıl kullandığımı düz Türkçeyle gösteriyorum.".split(' '),q=>x.measureText(q).width,0,TEL?3:2).s;
     s.forEach((q,i)=>x.fillText(q,c.width/2,c.height/2+(i-(s.length-1)/2)*f*1.28+f*.34))}
   const LHh=LW*c.height/c.width,lv=new T.Group,lt=tuvalDoku(c),ly=new Yapi().kare([-LW/2,-LHh,.05],[LW/2,-LHh,.05],[LW/2,0,.05],[-LW/2,0,.05],(s,t)=>[s,t],()=>1);
   const on=new T.Mesh(ly.geo(),malz({map:lt}));lv.add(on,new T.Mesh(new Yapi().kutu(-LW/2,-LHh,-.12,LW/2,0,.045,.8).geo(),malz({map:doku('doku',1),color:'#4a5022'})));
-  const ib=62*k;lv.add(ip(-LW*.36,-.1*k,ib,-.05),ip(LW*.36,-.1*k,ib,-.05));lv.position.set(0,alt-24*k-(TEL?6*k:0),-.05);adG.add(lv);const ls=new Yay(0,30,1.8);dokun(on,()=>ls.v+=4);
-  HER.push(t=>{if(!g.visible)return;const a=dilim(duz.u,.12,.95);lv.rotation.z=sin(t*.9)*.012+ls.x*.05;lv.rotation.x=imlec.y*-.08+a*1.1;lv.position.y=alt-24*k-a*d*.45});
+  const ib=62*k;lv.add(ip(-LW*.36,-.1*k,ib,-.05),ip(LW*.36,-.1*k,ib,-.05));lv.position.set(0,alt-24*k,-.05);adG.add(lv);const ls=new Yay(0,30,3.2);dokun(on,()=>ls.v+=4);
+  HER.push(t=>{if(!g.visible)return;const a=dilim(duz.u,.12,.95);lv.rotation.z=sin(t*.7)*.003+ls.x*.05;lv.rotation.x=(imlec.sy||0)*-.02+a*1.1;lv.position.y=alt-24*k-a*d*.45});
   // ay ve bulutlar, farklı derinliklerde: aralarından geçiyoruz
   const e=(f,x,y)=>ekran(B,Z0*f,x,y);
-  let p=e(1.25,TEL?.62:.74,TEL?.16:.42);const ay=bulut('ay',gorEn(Z0)*(TEL?.2:.1),p.x,p.y,p.z,g,TEL?20:14);
+  let p=e(1.25,TEL?.8:.74,TEL?.2:.42);const ay=bulut('ay',gorEn(Z0)*(TEL?.15:.1),p.x,p.y,p.z,g,TEL?20:14);
   for(const[ad,f,b,x,y]of TEL?[['bulut1',.8,.34,-.95,-.02],['bulut2',1.3,.3,-.5,.2],['bulut3',.62,.24,1.02,-.24],['bulut1',.4,.4,-1.2,-.5],['bulut2',.3,.5,1.5,-.62]]
     :[['bulut1',.8,.17,-.8,.32],['bulut2',1.35,.2,-.42,.12],['bulut3',.7,.1,.93,.02],['bulut1',.36,.24,-1.05,-.2],['bulut2',.34,.3,1.08,-.16],['bulut3',1.5,.08,.4,.22]]){p=e(f,x,y);bulut(ad,gorEn(Z0*f)*b*.62,p.x,p.y,p.z,g,f<.5?0:20,f<.5?.05:.12)}
   // öndeki tepeler: evin altını saklar, ağaçlı
@@ -394,11 +394,11 @@ function acilisKur(){
   for(const[ad,x,b]of[['lale1',-.42,.06],['papatya',-.33,.055],['lale3',-.24,.065],['mantar',-.1,.045],['cimen',.13,.04],['lale1',.2,.065],['papatya',.3,.06],['lale3',.39,.058],['cimen',-.5,.045],['mantar',.48,.05]])dik(h3,ad,[x*(TEL?.95:1),.3],b*.72*o);
 }
 function kaydirKur(){                                // açılıştaki küçük tabela
-  const g=new T.Group,w=gorEn(pozBas.p.z*.4)*(TEL?.34:.12),h=w*.36,p=ekran(pozBas,pozBas.p.z*.4,TEL?0:.015,TEL?-.87:-.9);
+  const g=new T.Group,w=gorEn(pozBas.p.z*.4)*(TEL?min(.28,130/en):.1),h=w*.36,p=ekran(pozBas,pozBas.p.z*.4,TEL?0:.015,TEL?-.87:-.9);
   g.add(new T.Mesh(new Yapi().kare([-w/2,0,w*.03],[w/2,0,w*.03],[w/2,h,w*.03],[-w/2,h,w*.03],(s,t)=>[s,t],()=>1).geo(),malz({map:tuvalDoku(levha('Kaydır','','#7a1029',560,202))})),
     new T.Mesh(new Yapi().kutu(-w/2,0,-w*.03,w/2,h,w*.028,.8).geo(),malz({map:doku('doku',1),color:'#5d0c20'})),new T.Mesh(new Yapi().kutu(-w*.03,-h*2,-w*.03,w*.03,0,0,.5).geo(),malz({map:doku('doku',1),color:'#8d5632'})));
   g.position.copy(p);GEC.on.add(g);const s=new Yay(0,60,4);dokun(g.children[0],()=>{s.v+=5;scrollTo({top:scr*1.9/SON,behavior:'smooth'})});
-  HER.push(t=>{if(!GEC.on.visible)return;const v=t%3.2,k=v<.9?abs(sin(v/.9*PI*2))*(1-v/.9):0;g.position.y=p.y+(k*.22-dilim(duz.u,.05,.5)*2.6)*h;g.rotation.z=sin(t*1.3)*.02+s.x*.08});
+  HER.push(t=>{if(!GEC.on.visible)return;const v=t%6,k=v<.9?abs(sin(v/.9*PI*2))*(1-v/.9):0;g.position.y=p.y+(k*.12-dilim(duz.u,.05,.5)*2.6)*h;g.rotation.z=s.x*.08});
 }
 function manzaraKur(){
   // evin arkasındaki dağlar (hep var), yer, sabah bahçesi
@@ -440,11 +440,11 @@ function kelebekKur(){                               // imleci (ya da son dokund
   const im=R_.kelebek,b=1,w=b*im.width/im.height/2,m=malz({map:doku('kelebek'),alphaTest:.5,alphaToCoverage:true,side:T.DoubleSide});
   const k=(a,c,u0,u1)=>new T.Mesh(new Yapi().kare([a,-b/2,0],[c,-b/2,0],[c,b/2,0],[a,b/2,0],(s,t)=>[ara(u0,u1,s),t],()=>1).geo(),m);
   const g=kelebek=new T.Group,sl=k(-w,0,0,.5),sg=k(0,w,.5,1);g.add(sl,sg);sahne.add(g);const h=V(0,0,0),v=V(0,0,0),yer=V(0,0,0),q=V(0,0,0);let ilk=1;
-  HER.push((t,dt)=>{const d=kam.position.distanceTo(bak)*.55,hx=imlec.var&&!TEL?imlec.x*.86+.08:(sin(t*.3)>0?1:-1)*(TEL?.74:.8)+.08*sin(t*.9),hy=imlec.var&&!TEL?imlec.y*.8+.12:.42+.3*sin(t*.53);
-    h.set((hx+sin(t*1.7)*.05)*d*TAN*oran,(hy+sin(t*2.3)*.05)*d*TAN,-d);                               // kamera uzayında uçar
+  HER.push((t,dt)=>{const d=kam.position.distanceTo(bak)*.55,hx=imlec.var&&!TEL?imlec.x*.86+.08:(sin(t*.12)>0?1:-1)*(TEL?.8:.8)+.04*sin(t*.5),hy=imlec.var&&!TEL?imlec.y*.8+.12:.2+.12*sin(t*.3);
+    h.set((hx+sin(t*1.1)*.02)*d*TAN*oran,(hy+sin(t*1.4)*.02)*d*TAN,-d);                               // kamera uzayında uçar
     if(ilk){yer.copy(h);ilk=0}q.copy(h).sub(yer);yer.addScaledVector(q,1-exp(-dt*2.2));v.lerp(q,.1);
     g.position.copy(yer).applyMatrix4(kam.matrixWorld);g.quaternion.copy(kam.quaternion);g.rotateZ(kis(-v.x/d*1.6,-.7,.7));g.rotateX(-.35);
-    g.scale.setScalar(d*(TEL?.036:.042));const a=.25+.95*abs(sin(t*(7+min(9,v.length()*4/d))));sl.rotation.y=a;sg.rotation.y=-a});
+    g.scale.setScalar(d*(TEL?.036:.042));const a=.25+.95*abs(sin(t*(4+min(9,v.length()*4/d))));sl.rotation.y=a;sg.rotation.y=-a});
 }
 
 /* ---------- akış ---------- */
@@ -461,9 +461,9 @@ function kare(ms){
   const u=duz.u,N=dt>.02?3:2;for(const y of YAYLAR)for(let i=0;i<N;i++)y.adim(dt/N);
   yolda(u,_p,_q);
   imlec.sx=ara(imlec.sx||0,imlec.x,1-exp(-dt*3));imlec.sy=ara(imlec.sy||0,imlec.y,1-exp(-dt*3));
-  const uz=_p.distanceTo(_q);_p.x+=imlec.sx*uz*.075;_p.y+=imlec.sy*uz*.045+sin(t*.6)*uz*.003;
+  const uz=_p.distanceTo(_q);_p.x+=imlec.sx*uz*(TEL?.012:.032);_p.y+=imlec.sy*uz*(TEL?.008:.018);
   if(dal){dal.t=min(1,dal.t+dt/.62);const k=dal.t**2.2;_p.lerp(dal.p,k);_q.lerp(dal.q,yum(dal.t))}
-  poz.copy(_p);bak.copy(_q);kam.position.copy(poz);kam.up.set(sin((duz.h-u)*.05),1,0).normalize();kam.lookAt(bak);kam.updateMatrixWorld();
+  poz.copy(_p);bak.copy(_q);kam.position.copy(poz);kam.up.set(sin((duz.h-u)*.02),1,0).normalize();kam.lookAt(bak);kam.updateMatrixWorld();
   const D=uz*24;gok.position.copy(kam.position).addScaledVector(kam.getWorldDirection(_a2),D*.9);gok.quaternion.copy(kam.quaternion);gok.scale.set(D*TAN*oran*1.02,D*TAN*1.02,1);
   kam.far=D*1.2;kam.near=max(.05,uz*.02);kam.updateProjectionMatrix();
   const tk=6.4;gokM.map.repeat.set(tk*oran*.62,tk*.62);gokM.map.offset.set(poz.x*.022,poz.y*.03-uz*.004);
